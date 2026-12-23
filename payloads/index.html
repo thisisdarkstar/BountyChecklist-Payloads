@@ -8,15 +8,18 @@
         :root {
             --bg: #0d1117;
             --container: #161b22;
+            --panel: #0d1117;
             --border: #30363d;
             --text: #c9d1d9;
             --muted: #8b949e;
             --link: #58a6ff;
             --accent: #7ee787;
+            --amber: #e3b341;
         }
         * { box-sizing: border-box; }
+        html { color-scheme: dark; }
         body { background-color: var(--bg); color: var(--text); font-family: 'Segoe UI', sans-serif; margin: 20px; }
-        .terminal { border: 1px solid var(--border); background: var(--container); padding: 25px; border-radius: 8px; max-width: 1050px; margin: 0 auto; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+        .terminal { border: 1px solid var(--border); background: var(--container); padding: 25px; border-radius: 8px; max-width: 1050px; margin: 0 auto; box-shadow: 0 4px 15px rgba(0,0,0,0.35); }
 
         .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); margin-bottom: 15px; padding-bottom: 15px; gap: 10px; flex-wrap: wrap; }
         .header-title { display: flex; align-items: center; gap: 8px; }
@@ -25,8 +28,9 @@
         .header h2 { margin: 0; font-size: 1.2rem; color: var(--link); font-family: monospace; }
 
         .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 15px; flex-wrap: wrap; }
-        #search { flex: 1; min-width: 220px; background: #0d1117; border: 1px solid var(--border); color: var(--text); border-radius: 6px; padding: 9px 12px; font-family: monospace; font-size: 0.9rem; outline: none; }
+        #search { flex: 1; min-width: 220px; background: var(--panel); border: 1px solid var(--border); color: var(--text); border-radius: 6px; padding: 9px 12px; font-family: monospace; font-size: 0.9rem; outline: none; }
         #search:focus { border-color: var(--link); }
+        #search::placeholder { color: var(--muted); }
         #status { font-family: monospace; font-size: 0.85rem; color: var(--muted); white-space: nowrap; }
 
         ul { list-style: none; padding: 0; margin: 0; }
@@ -37,12 +41,39 @@
         .file-name { text-decoration: none; color: var(--text); font-weight: 600; font-family: monospace; font-size: 0.95rem; }
         .file-name:hover { color: var(--link); text-decoration: underline; }
         .badge { font-family: monospace; font-size: 0.72rem; color: var(--accent); border: 1px solid rgba(126, 231, 135, 0.35); background: rgba(126, 231, 135, 0.08); border-radius: 999px; padding: 2px 8px; }
+        .badge.muted { color: var(--muted); border-color: var(--border); background: transparent; }
+        .badge.star { color: var(--amber); border-color: rgba(227, 179, 65, 0.35); background: rgba(227, 179, 65, 0.08); }
         .desc { margin: 5px 0 0 0; color: var(--muted); font-size: 0.82rem; line-height: 1.45; }
         .actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
         .btn { background: #21262d; border: 1px solid var(--border); color: var(--text); text-decoration: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-size: 0.75rem; font-family: monospace; transition: 0.2s; }
-        .btn:hover { background: #30363d; color: white; border-color: var(--muted); }
+        .btn:hover { background: #30363d; color: #ffffff; border-color: var(--muted); }
         .btn.copy.copied { color: var(--accent); border-color: var(--accent); }
         .empty { color: var(--muted); font-family: monospace; padding: 20px 10px; }
+
+        .section { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border); }
+        .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+        .section-head h3 { margin: 0; color: var(--link); font-family: monospace; font-size: 1.05rem; }
+        .section-note { color: var(--muted); font-size: 0.82rem; margin: 0 0 14px 0; }
+        .section-note a { color: var(--link); }
+
+        .source-card { border: 1px solid var(--border); background: var(--panel); border-radius: 8px; padding: 14px; margin-bottom: 12px; }
+        .source-card:hover { border-color: #484f58; }
+        .source-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+        .repo { margin: 4px 0 0 0; color: var(--muted); font-size: 0.76rem; font-family: monospace; }
+        .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 9px; }
+        .tag { font-family: monospace; font-size: 0.7rem; color: var(--muted); background: #21262d; border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px; }
+
+        details.links-box { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 10px; }
+        details.links-box summary { cursor: pointer; color: var(--link); font-family: monospace; font-size: 0.8rem; user-select: none; }
+        details.links-box summary:hover { text-decoration: underline; }
+        ul.source-links { margin-top: 8px; }
+        ul.source-links li { padding: 8px 4px; border-bottom: 1px solid var(--border); align-items: center; }
+        ul.source-links li:last-child { border-bottom: 0; }
+        .link-info { flex: 1; min-width: 220px; }
+        .link-label { color: var(--text); text-decoration: none; font-size: 0.85rem; font-weight: 500; }
+        .link-label:hover { color: var(--link); text-decoration: underline; }
+        .link-path { display: block; color: var(--muted); font-family: monospace; font-size: 0.72rem; margin-top: 2px; word-break: break-all; }
+        .source-empty { margin-top: 10px; color: var(--muted); font-size: 0.78rem; font-family: monospace; }
     </style>
 </head>
 <body>
@@ -58,21 +89,36 @@
     </div>
 
     <div class="toolbar">
-        <input id="search" type="search" placeholder="Filter payloads (e.g. ssrf, graphql, xss)..." autocomplete="off">
+        <input id="search" type="search" placeholder="Filter payloads & external sources (e.g. ssrf, graphql, seclists)..." autocomplete="off">
         <small id="status2" style="font-family: monospace; font-size: 0.8rem; color: var(--muted);"></small>
     </div>
 
     <ul id="payload-list">
         <li class="empty">Locating assets...</li>
     </ul>
+
+    <section class="section" id="external-sources">
+        <div class="section-head">
+            <h3>// External Payload Sources</h3>
+            <small id="external-status" style="font-family: monospace; font-size: 0.78rem; color: var(--muted);">Loading external sources...</small>
+        </div>
+        <p class="section-note">
+            Curated third-party payload, wordlist, and cheatsheet repositories (including SecLists).
+            Metadata is refreshed by a scheduled GitHub Action. All links open the upstream projects.
+        </p>
+        <div id="external-list">
+            <div class="empty">Loading external sources...</div>
+        </div>
+    </section>
 </div>
 
 <script>
     const BASE_URL = 'https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/';
     let allFiles = [];
+    let allSources = [];
 
     function escapeHtml(value) {
-        return String(value)
+        return String(value == null ? '' : value)
             .replace(/&/g, '&amp;')
             .replace(/</g, '&lt;')
             .replace(/>/g, '&gt;')
@@ -87,10 +133,22 @@
         return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
     }
 
+    function formatNumber(n) {
+        const num = Number(n || 0);
+        return Number.isFinite(num) ? num.toLocaleString() : '0';
+    }
+
+    function bindCopyButtons(root) {
+        root.querySelectorAll('.btn.copy').forEach(btn => {
+            if (btn.dataset.bound === '1') return;
+            btn.dataset.bound = '1';
+            btn.addEventListener('click', () => copyToClipboard(btn.dataset.copy || '', btn));
+        });
+    }
+
     async function loadManifest() {
         const list = document.getElementById('payload-list');
         const status = document.getElementById('status');
-        const status2 = document.getElementById('status2');
 
         try {
             const response = await fetch('../manifest.json', { cache: 'no-store' });
@@ -98,29 +156,39 @@
             const manifest = await response.json();
             allFiles = Array.isArray(manifest.files) ? manifest.files : [];
 
-            status.innerText = `${manifest.totalPayloads.toLocaleString()} payloads · ${manifest.totalFiles} files`;
-            if (manifest.updated) {
-                status.title = `Updated ${manifest.updated}`;
-            }
-            render(allFiles);
+            status.innerText = `${formatNumber(manifest.totalPayloads)} payloads · ${manifest.totalFiles} files`;
+            if (manifest.updated) status.title = `Updated ${manifest.updated}`;
+            applyFilter();
         } catch (e) {
             list.innerHTML = '<li class="empty">Could not load manifest.json. Try refreshing or check the repository.</li>';
             status.innerText = 'Manifest unavailable';
-            status2.innerText = '';
         }
     }
 
-    function render(files) {
-        const list = document.getElementById('payload-list');
-        const status2 = document.getElementById('status2');
+    async function loadExternalSources() {
+        const box = document.getElementById('external-list');
+        const status = document.getElementById('external-status');
 
+        try {
+            const response = await fetch('../external-sources.json', { cache: 'no-store' });
+            if (!response.ok) throw new Error('external-sources ' + response.status);
+            const data = await response.json();
+            allSources = Array.isArray(data.sources) ? data.sources : [];
+            status.innerText = `${allSources.length} sources${data.lastChecked ? ' · checked ' + data.lastChecked : ''}`;
+            applyFilter();
+        } catch (e) {
+            box.innerHTML = '<div class="empty">Could not load external-sources.json.</div>';
+            status.innerText = 'External sources unavailable';
+        }
+    }
+
+    function renderFiles(files) {
+        const list = document.getElementById('payload-list');
         if (!files.length) {
             list.innerHTML = '<li class="empty">No matching payload files.</li>';
-            status2.innerText = '0 shown';
             return;
         }
 
-        status2.innerText = `${files.length} shown`;
         list.innerHTML = files.map(entry => {
             const jsonUrl = BASE_URL + 'payloads/' + entry.file;
             const txtUrl = BASE_URL + entry.txt;
@@ -128,7 +196,7 @@
             const wgetCmd = `wget -qO- ${txtUrl}`;
             const label = escapeHtml(entry.name || entry.file);
             const desc = escapeHtml(entry.description || '');
-            const count = Number(entry.count || 0).toLocaleString();
+            const count = formatNumber(entry.count);
             const size = formatBytes(entry.txtSize);
 
             return `
@@ -137,7 +205,7 @@
                         <div class="file-title">
                             <a href="${jsonUrl}" class="file-name" target="_blank" rel="noopener">${label}</a>
                             <span class="badge">${count} payloads</span>
-                            <span class="badge" style="color:#8b949e;border-color:#30363d;background:transparent;">${escapeHtml(entry.file)} · ${size}</span>
+                            <span class="badge muted">${escapeHtml(entry.file)} · ${size}</span>
                         </div>
                         <p class="desc">${desc}</p>
                     </div>
@@ -152,13 +220,114 @@
             `;
         }).join('');
 
-        list.querySelectorAll('.btn.copy').forEach(btn => {
-            btn.addEventListener('click', () => copyToClipboard(btn.dataset.copy, btn));
-        });
+        bindCopyButtons(list);
+    }
+
+    function renderLinkRow(link) {
+        const target = link.raw || link.url || '#';
+        const label = escapeHtml(link.label || target);
+        const path = escapeHtml(link.path || link.raw || link.url || '');
+        const copyUrl = escapeHtml(target);
+        const copyCurl = escapeHtml(`curl -s ${target}`);
+        const isRaw = Boolean(link.raw);
+
+        return `
+            <li>
+                <div class="link-info">
+                    <a class="link-label" href="${copyUrl}" target="_blank" rel="noopener">${label}</a>
+                    <span class="link-path">${path}</span>
+                </div>
+                <div class="actions">
+                    <a class="btn" href="${copyUrl}" target="_blank" rel="noopener">Open</a>
+                    ${isRaw ? `<button class="btn copy" data-copy="${copyCurl}" title="Copy curl command">Copy curl</button>` : ''}
+                    <button class="btn copy" data-copy="${copyUrl}" title="Copy URL">Copy URL</button>
+                </div>
+            </li>
+        `;
+    }
+
+    function renderSources(sources) {
+        const box = document.getElementById('external-list');
+        if (!sources.length) {
+            box.innerHTML = '<div class="empty">No matching external sources.</div>';
+            return;
+        }
+
+        box.innerHTML = sources.map(src => {
+            const name = escapeHtml(src.name || src.repo || '');
+            const repoUrl = escapeHtml(src.url || ('https://github.com/' + (src.repo || '')));
+            const repoLabel = escapeHtml(src.repo || '');
+            const desc = escapeHtml(src.description || '');
+            const tags = Array.isArray(src.tags) ? src.tags : [];
+            const links = Array.isArray(src.links) ? src.links : [];
+            const stars = src.stars ? `<span class="badge star">★ ${formatNumber(src.stars)}</span>` : '';
+            const category = src.category ? `<span class="badge muted">${escapeHtml(src.category)}</span>` : '';
+            const updated = src.updated ? `<span class="badge muted">updated ${escapeHtml(src.updated)}</span>` : '';
+            const siteBtn = src.siteUrl ? `<a class="btn" href="${escapeHtml(src.siteUrl)}" target="_blank" rel="noopener">Site</a>` : '';
+            const linksBox = links.length
+                ? `<details class="links-box" ${src.featured ? 'open' : ''}>
+                        <summary>${links.length} quick-grab file${links.length === 1 ? '' : 's'}</summary>
+                        <ul class="source-links">${links.map(renderLinkRow).join('')}</ul>
+                   </details>`
+                : `<div class="source-empty">// browse the repository for the full collection</div>`;
+
+            return `
+                <article class="source-card">
+                    <div class="source-head">
+                        <div class="file-info">
+                            <div class="file-title">
+                                <a class="file-name" href="${repoUrl}" target="_blank" rel="noopener">${name}</a>
+                                ${stars}
+                                ${category}
+                                ${updated}
+                            </div>
+                            <p class="repo">${repoLabel}</p>
+                        </div>
+                        <div class="actions">
+                            <a class="btn" href="${repoUrl}" target="_blank" rel="noopener">Repo</a>
+                            ${siteBtn}
+                            <button class="btn copy" data-copy="${repoUrl}" title="Copy repository URL">Copy URL</button>
+                        </div>
+                    </div>
+                    <p class="desc">${desc}</p>
+                    ${tags.length ? `<div class="tags">${tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}</div>` : ''}
+                    ${linksBox}
+                </article>
+            `;
+        }).join('');
+
+        bindCopyButtons(box);
+    }
+
+    function sourceMatches(src, q) {
+        const haystack = [
+            src.name,
+            src.repo,
+            src.category,
+            src.description,
+            ...(Array.isArray(src.tags) ? src.tags : []),
+            ...(Array.isArray(src.links) ? src.links.flatMap(l => [l.label, l.path, l.raw, l.url]) : [])
+        ].join(' ').toLowerCase();
+        return haystack.includes(q);
+    }
+
+    function applyFilter() {
+        const q = document.getElementById('search').value.trim().toLowerCase();
+        const files = q
+            ? allFiles.filter(entry => [entry.name, entry.category, entry.file, entry.description, entry.txt]
+                .some(value => String(value || '').toLowerCase().includes(q)))
+            : allFiles;
+        const sources = q
+            ? allSources.filter(src => sourceMatches(src, q))
+            : allSources;
+
+        renderFiles(files);
+        renderSources(sources);
+        document.getElementById('status2').innerText = `${files.length} local · ${sources.length} external shown`;
     }
 
     function copyToClipboard(text, btn) {
-        navigator.clipboard.writeText(text).then(() => {
+        const markCopied = () => {
             if (!btn.dataset.original) btn.dataset.original = btn.innerText;
             btn.innerText = 'Copied!';
             btn.classList.add('copied');
@@ -166,34 +335,30 @@
                 btn.innerText = btn.dataset.original;
                 btn.classList.remove('copied');
             }, 1500);
-        }).catch(() => {
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            ta.remove();
-            if (!btn.dataset.original) btn.dataset.original = btn.innerText;
-            btn.innerText = 'Copied!';
-            btn.classList.add('copied');
-            setTimeout(() => {
-                btn.innerText = btn.dataset.original;
-                btn.classList.remove('copied');
-            }, 1500);
-        });
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(markCopied).catch(() => fallbackCopy(text, markCopied));
+        } else {
+            fallbackCopy(text, markCopied);
+        }
     }
 
-    document.getElementById('search').addEventListener('input', (event) => {
-        const q = event.target.value.trim().toLowerCase();
-        if (!q) return render(allFiles);
-        const filtered = allFiles.filter(entry =>
-            [entry.name, entry.category, entry.file, entry.description, entry.txt]
-                .some(value => String(value || '').toLowerCase().includes(q))
-        );
-        render(filtered);
-    });
+    function fallbackCopy(text, done) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        ta.remove();
+        done();
+    }
 
-    loadManifest();
+    document.getElementById('search').addEventListener('input', applyFilter);
+
+    Promise.allSettled([loadManifest(), loadExternalSources()]);
 </script>
 
 </body>

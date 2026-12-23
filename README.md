@@ -28,6 +28,11 @@ curl -s https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payload
 
 # GitHub Pages mirror
 curl -s https://thisisdarkstar.github.io/BountyChecklist-Payloads/txt/graphql.txt
+
+# External curated sources (SecLists example)
+curl -s https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/Web-Content/common.txt
+curl -s https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/Web-Content/api/api-endpoints.txt
+curl -s https://raw.githubusercontent.com/danielmiessler/SecLists/master/Fuzzing/LFI/LFI-Jhaddix.txt
 ```
 
 Pipe directly into tools:
@@ -80,6 +85,20 @@ JSON lives in `payloads/`, plain-text mirrors live in `txt/`.
 
 > Paths above are relative: JSON files are under `payloads/`, text files are under `txt/`.
 
+## External Payload Sources
+
+`external-sources.json` links curated third-party payload and wordlist repositories, including:
+
+- [SecLists](https://github.com/danielmiessler/SecLists) — wordlists, content discovery, DNS, LFI, usernames, passwords
+- [Payloads All The Things](https://github.com/swisskyrepo/PayloadsAllTheThings) — web payloads and bypass cheat sheets
+- [InfoSecWarrior Offensive Payloads](https://github.com/InfoSecWarrior/Offensive-Payloads) — plain-text XSS/SQLi/SSRF/LFI/command-injection lists
+- [PayloadBox SQL Injection Payload List](https://github.com/payload-box/sql-injection-payload-list) — per-database SQLi lists
+- [fuzzdb](https://github.com/fuzzdb-project/fuzzdb), [1N3 IntruderPayloads](https://github.com/1N3/IntruderPayloads), [Bo0oM fuzz.txt](https://github.com/Bo0oM/fuzz.txt), [fuzzDicts](https://github.com/TheKingOfDuck/fuzzDicts), [Assetnote Wordlists](https://github.com/assetnote/wordlists), and more
+
+The payload index page fetches `external-sources.json` dynamically and renders quick-grab links with copyable `curl` commands. A scheduled GitHub Action (`.github/workflows/refresh-external-sources.yml`) refreshes star counts, update dates, and default branches weekly; run it manually with **Actions → Refresh External Sources Metadata → Run workflow**.
+
+---
+
 ## Payload JSON Format
 
 Every file in `payloads/` follows this structure:
@@ -113,6 +132,7 @@ Raw GitHub URLs also work:
 - JSON: `https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/payloads/<file>.json`
 - Text: `https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/txt/<category>.txt`
 - Manifest: `https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/manifest.json`
+- External sources: `https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/external-sources.json`
 
 ## Update Extension Configuration
 
