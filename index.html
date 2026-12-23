@@ -149,20 +149,20 @@
         <h2>// Quick Grab</h2>
         <p>Replace <code>xss</code> with any category name shown in the <a class="inline" href="payloads/">payload index</a>.</p>
         <pre><span class="comment"># Plain-text wordlist via raw GitHub</span>
-<span class="cmd">curl -s</span> https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/txt/xss.txt
-<span class="cmd">wget -qO-</span> https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/txt/ssrf.txt
+<span class="cmd">curl -s</span> https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/xss.txt
+<span class="cmd">wget -qO-</span> https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/403-bypass.txt
 
 <span class="comment"># Save a wordlist to disk</span>
-<span class="cmd">curl -s -o</span> xss.txt https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/txt/xss.txt
+<span class="cmd">curl -s -o</span> xss.txt https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/xss.txt
 
 <span class="comment"># Structured JSON instead of plain text</span>
 <span class="cmd">curl -s</span> https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/payloads/sql-injection.json | jq '.payloads[]'
 
 <span class="comment"># List all categories with counts</span>
-<span class="cmd">curl -s</span> https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/manifest.json | jq -r '.files[] | "\(.count)\t\(.txt)\t\(.name)"'
+<span class="cmd">curl -s</span> https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/manifest.json | jq -r '.files[] | "\(.count)\t\(.shortTxt)\t\(.name)"'
 
-<span class="comment"># GitHub Pages mirror</span>
-<span class="cmd">curl -s</span> https://thisisdarkstar.github.io/BountyChecklist-Payloads/txt/graphql.txt</pre>
+<span class="comment"># GitHub Pages mirror (txt/ mirror also works)</span>
+<span class="cmd">curl -s</span> https://thisisdarkstar.github.io/BountyChecklist-Payloads/403-bypass.txt</pre>
 
         <hr>
 

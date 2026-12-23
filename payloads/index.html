@@ -191,7 +191,7 @@
 
         list.innerHTML = files.map(entry => {
             const jsonUrl = BASE_URL + 'payloads/' + entry.file;
-            const txtUrl = BASE_URL + entry.txt;
+            const txtUrl = BASE_URL + (entry.shortTxt || entry.txt);
             const curlCmd = `curl -s ${txtUrl}`;
             const wgetCmd = `wget -qO- ${txtUrl}`;
             const label = escapeHtml(entry.name || entry.file);

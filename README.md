@@ -3,7 +3,7 @@
 Curated bug bounty payloads and wordlists for the BountyChecklist Chrome Extension.
 
 - **34 categories · 33,589 unique payloads**
-- Every category is available as **structured JSON** in `payloads/` and as a **plain-text wordlist** (one payload per line) in `txt/`.
+- Every category is available as **structured JSON** in `payloads/` and as a **plain-text wordlist** (one payload per line) at the repo root (e.g. `xss.txt`) and mirrored under `txt/`.
 - Root `manifest.json` lists every file with counts, descriptions, sizes, and raw URL paths.
 - Interactive index: `https://thisisdarkstar.github.io/BountyChecklist-Payloads/`
 
@@ -13,12 +13,15 @@ Replace `xss` with any category or file name from the table below.
 
 ```bash
 # Plain-text wordlist (one payload per line)
-curl -s https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/txt/xss.txt
-wget -qO- https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/txt/ssrf.txt
+curl -s https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/xss.txt
+wget -qO- https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/ssrf.txt
 
 # Save to a file
-curl -s -o xss.txt https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/txt/xss.txt
-wget -qO xss.txt https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/txt/xss.txt
+curl -s -o xss.txt https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/xss.txt
+wget -qO xss.txt https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/xss.txt
+
+# txt/ mirror of the same files also works
+curl -s https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/txt/xss.txt
 
 # Structured JSON
 curl -s https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/payloads/sql-injection.json | jq '.payloads[]'
@@ -44,7 +47,7 @@ curl -s .../txt/sensitive-endpoints.txt | xargs -I{} curl -s -o /dev/null -w "%{
 
 ## Payload Files
 
-JSON lives in `payloads/`, plain-text mirrors live in `txt/`.
+JSON lives in `payloads/`. Plain-text wordlists live at the repository root (e.g. `xss.txt`) and are also mirrored under `txt/`.
 
 | JSON | Plain text | Count | Description |
 |------|------------|------:|-------------|
@@ -83,7 +86,7 @@ JSON lives in `payloads/`, plain-text mirrors live in `txt/`.
 | `xss.json` | `xss.txt` | 916 | Cross-Site Scripting payloads including reflection bypasses, event handlers, protocol handlers, and obfuscation techniques |
 | `xxe.json` | `xxe.txt` | 46 | XML External Entity payloads for file disclosure, SSRF, OOB exfiltration, XInclude, and SVG/SOAP contexts |
 
-> Paths above are relative: JSON files are under `payloads/`, text files are under `txt/`.
+> Paths above are relative: JSON files are under `payloads/`, text files are at the repository root and mirrored under `txt/`. For example: `https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/403-bypass.txt`.
 
 ## External Payload Sources
 
@@ -130,7 +133,7 @@ This repository is designed to be hosted on GitHub Pages. Once hosted, the paylo
 Raw GitHub URLs also work:
 
 - JSON: `https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/payloads/<file>.json`
-- Text: `https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/txt/<category>.txt`
+- Text: `https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/<category>.txt` (mirror: `.../master/txt/<category>.txt`)
 - Manifest: `https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/manifest.json`
 - External sources: `https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/external-sources.json`
 
