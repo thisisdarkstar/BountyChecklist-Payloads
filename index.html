@@ -11,12 +11,14 @@
             --primary: #2c3e50;
             --accent: #58a6ff;
             --border: #d0d7de;
+            --muted: #57606a;
         }
+        * { box-sizing: border-box; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             line-height: 1.6;
             color: #333;
-            max-width: 800px;
+            max-width: 850px;
             margin: 60px auto;
             padding: 0 20px;
             background-color: var(--bg);
@@ -29,10 +31,28 @@
             border: 1px solid var(--border);
         }
         h1 { color: var(--primary); margin-top: 0; font-weight: 800; }
-        p { color: #57606a; }
-        
+        h2 { color: var(--primary); font-size: 1.15rem; margin-bottom: 0.6rem; }
+        p { color: var(--muted); }
+
+        .stats {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 1.25rem 0 0.5rem 0;
+        }
+        .stat {
+            background: #f6f8fa;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: var(--primary);
+        }
+        .stat strong { color: #0969da; }
+
         .nav-card {
-            margin-top: 2rem;
+            margin-top: 1.5rem;
             padding: 1.5rem;
             background: #f6f8fa;
             border-radius: 8px;
@@ -40,9 +60,12 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
         }
         .nav-text h3 { margin: 0; font-size: 1.1rem; }
-        
+        .nav-text p { margin: 5px 0 0 0; font-size: 0.9rem; }
+
         .btn {
             background-color: var(--accent);
             color: white;
@@ -51,29 +74,83 @@
             border-radius: 6px;
             font-weight: 600;
             transition: background 0.2s;
+            white-space: nowrap;
         }
-        .btn:hover {
-            background-color: #4091f1;
+        .btn:hover { background-color: #4091f1; }
+
+        pre {
+            background: #0d1117;
+            color: #c9d1d9;
+            padding: 14px 16px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.83rem;
+            line-height: 1.55;
+            border: 1px solid #30363d;
         }
+        pre .cmd { color: #7ee787; }
+        pre .comment { color: #8b949e; }
         hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
-        code { background: #eff1f3; padding: 3px 6px; border-radius: 4px; font-family: monospace; }
+        code { background: #eff1f3; padding: 3px 6px; border-radius: 4px; font-family: monospace; font-size: 0.9em; }
+        a.inline { color: #0969da; }
     </style>
 </head>
 <body>
     <div class="container">
         <h1>Hello.</h1>
-        <p>This repository hosts security research tools and payloads for bug bounty hunting.</p>
-        
+        <p>This repository hosts security research tools and payloads for bug bounty hunting. Every category is available as structured JSON and as plain-text wordlists (one payload per line) ready for <code>curl</code>, <code>wget</code>, <code>ffuf</code>, <code>nuclei</code>, and friends.</p>
+
+        <div class="stats" id="stats">
+            <div class="stat"><strong id="payload-count">33,589</strong> payloads</div>
+            <div class="stat"><strong id="file-count">34</strong> categories</div>
+            <div class="stat">updated <strong>2026-12-23</strong></div>
+        </div>
+
         <div class="nav-card">
             <div class="nav-text">
                 <h3>Payload Directory</h3>
-                <p style="margin: 5px 0 0 0; font-size: 0.9rem;">Access the <code>/payloads</code> path for raw assets.</p>
+                <p>Browse all categories with search, counts, JSON/TXT links, and copy-ready commands.</p>
             </div>
-            <a href="payloads/" class="btn">Browse Path →</a>
+            <a href="payloads/" class="btn">Browse Payloads →</a>
         </div>
+
+        <hr>
+
+        <h2>Quick Grab</h2>
+        <p>Replace <code>xss</code> with any category name shown in the <a class="inline" href="payloads/">payload index</a>.</p>
+        <pre><span class="comment"># Plain-text wordlist via raw GitHub</span>
+<span class="cmd">curl -s</span> https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/txt/xss.txt
+<span class="cmd">wget -qO-</span> https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/txt/ssrf.txt
+
+<span class="comment"># Save a wordlist to disk</span>
+<span class="cmd">curl -s -o</span> xss.txt https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/txt/xss.txt
+
+<span class="comment"># Structured JSON instead of plain text</span>
+<span class="cmd">curl -s</span> https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/payloads/sql-injection.json | jq '.payloads[]'
+
+<span class="comment"># List all categories with counts</span>
+<span class="cmd">curl -s</span> https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/manifest.json | jq -r '.files[] | "\(.count)\t\(.txt)\t\(.name)"'
+
+<span class="comment"># GitHub Pages mirror</span>
+<span class="cmd">curl -s</span> https://thisisdarkstar.github.io/BountyChecklist-Payloads/txt/graphql.txt</pre>
 
         <hr>
         <p>Current Status: <strong style="color: #2da44e;">● Active</strong></p>
     </div>
+
+    <script>
+        fetch('manifest.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(m => {
+            if (!m) return;
+            const pc = document.getElementById('payload-count');
+            const fc = document.getElementById('file-count');
+            if (pc) pc.innerText = Number(m.totalPayloads).toLocaleString();
+            if (fc) fc.innerText = m.totalFiles;
+            if (m.updated) {
+                const updated = document.querySelector('#stats .stat:last-child strong');
+                if (updated) updated.innerText = m.updated;
+            }
+        }).catch(() => {});
+    </script>
 </body>
 </html>

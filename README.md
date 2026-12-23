@@ -1,46 +1,94 @@
 # BountyChecklist Payloads
 
-External payload collections for the BountyChecklist Chrome Extension.
+Curated bug bounty payloads and wordlists for the BountyChecklist Chrome Extension.
 
-## Host on GitHub Pages
+- **34 categories · 33,589 unique payloads**
+- Every category is available as **structured JSON** in `payloads/` and as a **plain-text wordlist** (one payload per line) in `txt/`.
+- Root `manifest.json` lists every file with counts, descriptions, sizes, and raw URL paths.
+- Interactive index: `https://thisisdarkstar.github.io/BountyChecklist-Payloads/`
 
-This repository is designed to be hosted on GitHub Pages. Once hosted, the payloads will be fetched by the BountyChecklist extension dynamically.
+## Quick Grab
 
-### Setup Instructions
+Replace `xss` with any category or file name from the table below.
 
-1. Create a new GitHub repository named `BountyChecklist-Payloads`
-2. Upload the contents of this repository
-3. Enable GitHub Pages in repository Settings → Pages → Source: main branch
-4. Your payloads URL will be: `https://[username].github.io/BountyChecklist-Payloads/`
+```bash
+# Plain-text wordlist (one payload per line)
+curl -s https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/txt/xss.txt
+wget -qO- https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/txt/ssrf.txt
 
-### Payload Files
+# Save to a file
+curl -s -o xss.txt https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/txt/xss.txt
+wget -qO xss.txt https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/txt/xss.txt
 
-| File | Description |
-|------|-------------|
-| `payloads/sql-injection.json` | 1000+ SQL Injection payloads |
-| `payloads/xss.json` | 800+ XSS payloads |
-| `payloads/ssrf.json` | SSRF payloads |
-| `payloads/path-traversal.json` | Path traversal payloads |
-| `payloads/idor.json` | IDOR parameter manipulation |
-| `payloads/command-injection.json` | Command injection payloads |
-| `payloads/lfi.json` | Local File Inclusion payloads |
-| `payloads/rce.json` | RCE techniques and payloads |
-| `payloads/open-redirect.json` | Open redirect payloads |
-| `payloads/subdomain-takeover.json` | Subdomain takeover payloads |
-| `payloads/wordpress.json` | WordPress testing payloads |
-| `payloads/html-injection.json` | HTML injection payloads |
-| `payloads/ssti.json` | Server Side Template Injection |
-| `payloads/xxe.json` | XXE payloads |
-| `payloads/jwt.json` | JWT attack payloads |
-| `payloads/graphql.json` | GraphQL testing payloads |
+# Structured JSON
+curl -s https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/payloads/sql-injection.json | jq '.payloads[]'
+
+# List categories with counts
+curl -s https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/manifest.json | jq -r '.files[] | "\(.count)\t\(.txt)\t\(.name)"'
+
+# GitHub Pages mirror
+curl -s https://thisisdarkstar.github.io/BountyChecklist-Payloads/txt/graphql.txt
+```
+
+Pipe directly into tools:
+
+```bash
+curl -s .../txt/sql-injection.txt | ffuf -w - -u https://target.com/?id=FUZZ
+curl -s .../txt/sensitive-endpoints.txt | xargs -I{} curl -s -o /dev/null -w "%{http_code} {}\n" https://target.com{}
+```
+
+## Payload Files
+
+JSON lives in `payloads/`, plain-text mirrors live in `txt/`.
+
+| JSON | Plain text | Count | Description |
+|------|------------|------:|-------------|
+| `403-bypass.json` | `403-bypass.txt` | 163 | Path normalization, header spoofing, and method override payloads for bypassing 401/403 restrictions |
+| `bug-bounty-dorks.json` | `bug-bounty-dorks.txt` | 93 | Google dorks for finding bug bounty programs, disclosure pages, and vulnerable targets |
+| `cloud-metadata.json` | `cloud-metadata.txt` | 82 | Cloud instance metadata URLs for AWS, GCP, Azure, DigitalOcean, Alibaba, Oracle, Kubernetes, and ECS SSRF testing |
+| `command-injection.json` | `command-injection.txt` | 146 | OS command injection payloads for Unix and Windows including separators, substitution, encoding, and timing tests |
+| `cors.json` | `cors.txt` | 68 | Origin header values and preflight headers for testing CORS misconfigurations and trust bypasses |
+| `crlf-injection.json` | `crlf-injection.txt` | 79 | Carriage return / line feed injection payloads for response splitting, header injection, and cookie manipulation |
+| `csrf.json` | `csrf.txt` | 49 | CSRF proof-of-concept snippets and token/validation bypass techniques for bug bounty reports |
+| `deserialization.json` | `deserialization.txt` | 81 | Serialization magic bytes, gadget markers, and payloads for Java, PHP, Python, Node.js, .NET, Ruby, and YAML deserialization testing |
+| `file-upload.json` | `file-upload.txt` | 115 | File extension, filename, content-type, and polyglot payloads for testing insecure file uploads |
+| `graphql.json` | `graphql.txt` | 66 | GraphQL introspection, schema discovery, batching, alias, and injection payloads |
+| `host-header-injection.json` | `host-header-injection.txt` | 88 | Host header values and spoofed forwarding headers for host header attacks, password reset poisoning, and cache poisoning |
+| `html-injection.json` | `html-injection.txt` | 90 | HTML injection payloads for markup injection, phishing, and defacement testing |
+| `http-request-smuggling.json` | `http-request-smuggling.txt` | 66 | CL.TE, TE.CL, TE.TE, and obfuscated Transfer-Encoding/Content-Length test payloads and headers |
+| `idor.json` | `idor.txt` | 104 | Object reference values, encoding tricks, and identifier patterns for testing IDOR and broken object-level authorization |
+| `jwt.json` | `jwt.txt` | 96 | JWT header/claim payloads, alg-none tokens, key confusion, kid/jku injections, and weak secret candidates |
+| `ldap-injection.json` | `ldap-injection.txt` | 80 | LDAP injection payloads for authentication bypass and filter manipulation |
+| `lfi.json` | `lfi.txt` | 122 | LFI and RFI payloads including traversal, PHP wrappers, log poisoning, and sensitive file paths |
+| `nosql-injection.json` | `nosql-injection.txt` | 105 | NoSQL injection payloads for MongoDB, CouchDB, and similar databases including operator injection and JS injection |
+| `oauth.json` | `oauth.txt` | 112 | OAuth/OIDC redirect_uri bypass, scope escalation, token handling, and flow manipulation payloads |
+| `open-redirect.json` | `open-redirect.txt` | 112 | Open redirect payloads using protocol-relative URIs, backslashes, encoding, userinfo, and scheme tricks |
+| `parameters.json` | `parameters.txt` | 419 | High-value parameter names for hidden parameter discovery, fuzzing, and bug bounty recon |
+| `path-traversal.json` | `path-traversal.txt` | 28179 | Directory traversal payloads for Unix and Windows in encoded and normalized variants |
+| `prototype-pollution.json` | `prototype-pollution.txt` | 80 | Prototype pollution payloads in query-string, JSON, dotted-key, and encoded formats |
+| `rce.json` | `rce.txt` | 129 | RCE, OS command execution, Shellshock, Log4Shell, and common exploit payloads for Linux and Windows |
+| `sensitive-endpoints.json` | `sensitive-endpoints.txt` | 307 | High-signal paths, backup files, config files, debug endpoints, and admin/API routes for content discovery |
+| `sql-injection.json` | `sql-injection.txt` | 808 | SQL Injection payloads for database testing - includes time-based, union-based, boolean-based, and error-based techniques |
+| `ssrf.json` | `ssrf.txt` | 350 | Server-Side Request Forgery payloads for testing internal resource access |
+| `ssti.json` | `ssti.txt` | 87 | SSTI detection polyglots and exploitation payloads for Jinja2, Twig, Freemarker, Velocity, Mako, ERB, Smarty, Thymeleaf, Groovy, and others |
+| `subdomain-takeover.json` | `subdomain-takeover.txt` | 112 | Dangling CNAME service domains and fingerprints commonly vulnerable to subdomain takeover |
+| `web-cache-poisoning.json` | `web-cache-poisoning.txt` | 118 | Unkeyed header candidates, cache deception paths, and poisoning helpers for testing web cache behavior |
+| `wordpress.json` | `wordpress.txt` | 43 | WordPress endpoints, files, and enumeration paths |
+| `xpath-injection.json` | `xpath-injection.txt` | 78 | XPath injection payloads for XML authentication bypass, data extraction, and blind testing |
+| `xss.json` | `xss.txt` | 916 | Cross-Site Scripting payloads including reflection bypasses, event handlers, protocol handlers, and obfuscation techniques |
+| `xxe.json` | `xxe.txt` | 46 | XML External Entity payloads for file disclosure, SSRF, OOB exfiltration, XInclude, and SVG/SOAP contexts |
+
+> Paths above are relative: JSON files are under `payloads/`, text files are under `txt/`.
 
 ## Payload JSON Format
+
+Every file in `payloads/` follows this structure:
 
 ```json
 {
   "name": "SQL Injection",
   "version": "1.0.0",
-  "updated": "2026-03-20",
+  "updated": "2026-12-23",
   "category": "sql-injection",
   "description": "SQL Injection payloads for database testing",
   "payloads": [
@@ -51,9 +99,24 @@ This repository is designed to be hosted on GitHub Pages. Once hosted, the paylo
 }
 ```
 
+## Host on GitHub Pages
+
+This repository is designed to be hosted on GitHub Pages. Once hosted, the payloads and text files are fetched by the BountyChecklist extension or directly with `curl`/`wget`.
+
+1. Push this repository to GitHub (`BountyChecklist-Payloads`)
+2. Enable GitHub Pages in repository Settings → Pages → Source: `master` branch
+3. Your payloads base URL will be:
+   `https://thisisdarkstar.github.io/BountyChecklist-Payloads/`
+
+Raw GitHub URLs also work:
+
+- JSON: `https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/payloads/<file>.json`
+- Text: `https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/txt/<category>.txt`
+- Manifest: `https://raw.githubusercontent.com/thisisdarkstar/BountyChecklist-Payloads/master/manifest.json`
+
 ## Update Extension Configuration
 
-In `sidebar.js`, update the PAYLOADS_URL to your GitHub Pages URL:
+In `sidebar.js`, update the `PAYLOADS_URL` to your GitHub Pages URL:
 
 ```javascript
 const PAYLOADS_URL = 'https://thisisdarkstar.github.io/BountyChecklist-Payloads/payloads/';

@@ -1,0 +1,66 @@
+{__schema{types{name}}}
+{__typename}
+{id: 1}
+{"query": "{__schema{types{name}}}"}
+{user(id: "1"){id, name, email}}
+__ introspection{ types { name fields { name type { name kind ofType { name } } } } }
+{"query":"{__schema{queryType{name} mutationType{name} subscriptionType{name} types{name kind}}}"}
+{"query":"{__schema{queryType{name}}}"}
+{"query":"{__schema{mutationType{name}}}"}
+{"query":"{__schema{subscriptionType{name}}}"}
+{"query":"{__schema{directives{name description locations args{name description type{name kind ofType{name}}}}}}"}
+{"query":"{__schema{types{...FullType}}}","operationName":null,"variables":{}}
+{"query":"query IntrospectionQuery{__schema{queryType{name}mutationType{name}subscriptionType{name}types{...FullType}directives{name description locations args{...InputValue}}}}fragment FullType on __Type{kind name description fields(includeDeprecated:true){name description args{...InputValue}type{...TypeRef}isDeprecated deprecationReason}inputFields{...InputValue}interfaces{...TypeRef}enumValues(includeDeprecated:true){name description isDeprecated deprecationReason}possibleTypes{...TypeRef}}fragment InputValue on __InputValue{name description type{...TypeRef}defaultValue}fragment TypeRef on __Type{kind name ofType{kind name ofType{kind name ofType{kind name ofType{kind name ofType{kind name ofType{kind name ofType{kind name}}}}}}}}"}
+query IntrospectionQuery { __schema { queryType { name } mutationType { name } subscriptionType { name } types { ...FullType } directives { name description locations args { ...InputValue } } } } fragment FullType on __Type { kind name description fields(includeDeprecated: true) { name description args { ...InputValue } type { ...TypeRef } isDeprecated deprecationReason } inputFields { ...InputValue } interfaces { ...TypeRef } enumValues(includeDeprecated: true) { name description isDeprecated deprecationReason } possibleTypes { ...TypeRef } } fragment InputValue on __InputValue { name description type { ...TypeRef } defaultValue } fragment TypeRef on __Type { kind name ofType { kind name ofType { kind name ofType { kind name ofType { kind name } } } } }
+{"query":"{__type(name:\"User\"){name fields{name type{name kind ofType{name}}}}}"}
+{"query":"{__type(name:\"Query\"){fields{name args{name type{name kind ofType{name}}}}}}"}
+{"query":"{__type(name:\"Mutation\"){fields{name args{name type{name kind ofType{name}}}}}}"}
+{"query":"{__type(name:\"__Schema\"){fields{name}}}"}
+{"query":"{__schema{types{name fields{name}}}}"}
+{"query":"{__schema{types{name kind description fields(includeDeprecated:true){name}}}}"}
+{user(id:1){id username email password role token}}
+{users{id username email password role token apiKey secret}}
+{me{id username email role isAdmin}}
+{viewer{id username email role}}
+{admin{id username email}}
+{"query":"{user(id:\"1\"){id name email}}"}
+{"query":"{user(id:1){id name email}}"}
+{"query":"query{user(id:\"1' OR '1'='1\"){id name email}}"}
+{"query":"query{user(id:\"1\"){id name email}}"}
+{"query":"mutation{login(username:\"admin\",password:\"admin\"){token}}"}
+{"query":"mutation{createUser(input:{username:\"admin\",password:\"admin\",role:\"admin\"}){id username}}"}
+{"query":"mutation{updateUser(id:1,input:{role:\"admin\"}){id role}}"}
+{"query":"mutation{deleteUser(id:1)}"}
+{"query":"query{__typename}"}
+{"query":"{__typename}"}
+{"query":"{a:__typename b:__typename c:__typename d:__typename e:__typename f:__typename g:__typename h:__typename i:__typename j:__typename}"}
+{"query":"{a:__typename a:__typename a:__typename a:__typename a:__typename}"}
+{"query":"{user(id:1){id}} {user(id:2){id}}"}
+[{"query":"{__typename}"},{"query":"{__typename}"}]
+[{"query":"{__typename}"},{"query":"{__typename}"},{"query":"{__typename}"}]
+{"query":"query{__schema{types{name}}}","variables":{}}
+{"query":"query($x:String){__type(name:$x){name fields{name}}}","variables":{"x":"User"}}
+?query={__schema{types{name}}}
+?query=%7B__schema%7Btypes%7Bname%7D%7D%7D
+?query=query%20%7B__schema%20%7Btypes%20%7Bname%7D%7D%7D
+{"query":"query{__schema{types{name}}}"}
+{"query":"{__schema{types{name}}}","operationName":"x","variables":{}}
+{"query":"\n{__schema{types{name}}}\n"}
+{"query":"{__schema # comment\n{types{name}}}"}
+{"query":"{__schema{queryType{fields{name}}}}"}
+{"query":"{__type(name:\"__Type\"){fields{name}}}"}
+{"query":"{__schema{types{name kind fields{name type{name kind ofType{name}}}}}}"}
+{"query":"{__schema{types{name kind fields{name args{name type{name kind ofType{name}}}}}}"}
+{"query":"{__schema{types{name kind possibleTypes{name}}}"}
+{"query":"query{node(id:\"1\"){id ... on User{username email}}}"}
+{"query":"query{search(query:\"*\"){id __typename}}"}
+{"query":"query{search(query:\"admin\"){id __typename}}"}
+{"query":"{users(limit:1000,offset:0){id email role}}"}
+{"query":"{users(first:1000){edges{node{id email role}}}}"}
+{"query":"query{fieldWithError}"}
+{"query":"{__schema{types{name}}}","operationName":null}
+{"query":"{__schema{types{name}}}","variables":null}
+{"query":"{__schema{types{name}}}","extensions":{}}
+Content-Type: application/json
+Content-Type: application/graphql
+X-APOLLO-OPERATION-NAME: IntrospectionQuery
