@@ -121,6 +121,27 @@ Every file in `payloads/` follows this structure:
 }
 ```
 
+## Manifest Metadata
+
+`manifest.json` carries structured metadata for every category so the extension can label, filter, and present payloads by context. Each entry in `files` includes:
+
+| Field | Meaning |
+|-------|---------|
+| `kind` | `payloads` (test payloads), `wordlist` (fuzzing/brute-force input), `endpoints` (paths & URLs), or `dorks` (search queries) |
+| `phase` | Testing phase: `recon`, `auth`, `injection`, `client`, `protocol`, or `infra` (definitions in top-level `phases`) |
+| `cwe` | Related CWE IDs for report writing and triage (may be empty for recon lists) |
+| `contexts` | Injection contexts such as `html`, `attr`, `js`, `url`, `header`, `body`, `json`, `xml`, `sql`, `template`, `command`, `filename`, `host`, etc. |
+| `deprecated` | `true` when a category is kept only for backward compatibility (the extension marks it) |
+| `top` | Zero-based indices into `payloads` for a curated high-signal quick list (first 20 usable payloads) |
+
+Top-level fields `schemaVersion`, `phases`, and `kinds` document the metadata vocabulary. Regenerate metadata (and verify every category is mapped) with:
+
+```bash
+node scripts/enrich-manifest.mjs
+```
+
+The script fails if a category in `manifest.json` has no metadata mapping or if a mapping references an unknown category.
+
 ## Host on GitHub Pages
 
 This repository is designed to be hosted on GitHub Pages. Once hosted, the payloads and text files are fetched by the BountyChecklist extension or directly with `curl`/`wget`.
