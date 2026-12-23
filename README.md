@@ -94,6 +94,11 @@ JSON lives in `payloads/`. Plain-text wordlists live at the repository root (e.g
 
 - [SecLists](https://github.com/danielmiessler/SecLists) — wordlists, content discovery, DNS, LFI, usernames, passwords
 - [Payloads All The Things](https://github.com/swisskyrepo/PayloadsAllTheThings) — web payloads and bypass cheat sheets
+- [HackTricks](https://github.com/HackTricks-wiki/hacktricks) — community pentest wiki for web, cloud, CI/CD, and platform-specific bypasses
+- [ProjectDiscovery Nuclei Templates](https://github.com/projectdiscovery/nuclei-templates) — YAML templates for CVEs, exposures, misconfigurations, and DAST fuzzing
+- [OWASP Web Security Testing Guide](https://github.com/OWASP/wstg) and [OWASP Cheat Sheet Series](https://github.com/OWASP/CheatSheetSeries) — testing methodology and remediation guidance
+- [AllAboutBugBounty](https://github.com/daffainfo/AllAboutBugBounty), [EdOverflow Bug Bounty Cheatsheet](https://github.com/EdOverflow/bugbounty-cheatsheet), and [OneListForAll](https://github.com/six2dez/OneListForAll) — bypasses, payload notes, and modern fuzzing wordlists
+- [NahamSec Resources](https://github.com/nahamsec/Resources-for-Beginner-Bug-Bounty-Hunters) and [Hacker101](https://github.com/Hacker0x01/hacker101) — learning paths, videos, and practice labs
 - [InfoSecWarrior Offensive Payloads](https://github.com/InfoSecWarrior/Offensive-Payloads) — plain-text XSS/SQLi/SSRF/LFI/command-injection lists
 - [PayloadBox SQL Injection Payload List](https://github.com/payload-box/sql-injection-payload-list) — per-database SQLi lists
 - [fuzzdb](https://github.com/fuzzdb-project/fuzzdb), [1N3 IntruderPayloads](https://github.com/1N3/IntruderPayloads), [Bo0oM fuzz.txt](https://github.com/Bo0oM/fuzz.txt), [fuzzDicts](https://github.com/TheKingOfDuck/fuzzDicts), [Assetnote Wordlists](https://github.com/assetnote/wordlists), and more
